@@ -35,7 +35,24 @@ API key in the configuration to enable unlimited extraction and cloud upload.
 ## Download
 
 <!-- latest-release:start -->
-The first public release is being published.
+**Version:** `v20261130.1556`
+**Published (UTC):** 2026-11-30 16:04:20 UTC
+
+| File | SHA256 | Download |
+| --- | --- | --- |
+| Windows installer | `8baee043a2ae3dace147b2a43a8223ff4da6b12b8d9c03a35b751afdb7f204b9` | [Download](https://github.com/datalakehouse/dlh-agent-sql-data-loader-installer/releases/download/v20261130.1556/dlh-agent-for-sql-server-installer-v0.20261130.1556.exe) |
+| PowerShell bootstrap | `1afdb174ac5f53389990a6d9c22240af4101189773f6147a932796f155cabe58` | [Download](https://github.com/datalakehouse/dlh-agent-sql-data-loader-installer/releases/download/v20261130.1556/Install-DlhAgentSqlServer.ps1) |
+| Setup guide PDF | `bab25accf3a821dc37fe60f4c7ace87d8b741c63641a0d3a0b14ca6e4d475973` | [Download](DLH-SQL-Data-Loader-Agent-Setup-Guide.pdf) |
+
+### Quick install
+
+```powershell
+# Install DLH.io SQL Data Loader Agent
+$tag = 'v20261130.1556'
+$base = "https://github.com/datalakehouse/dlh-agent-sql-data-loader-installer/releases/download/$tag"
+Invoke-WebRequest "$base/Install-DlhAgentSqlServer.ps1" -OutFile .\Install-DlhAgentSqlServer.ps1
+.\Install-DlhAgentSqlServer.ps1 -InstallerUrl "$base/dlh-agent-for-sql-server-installer-v0.20261130.1556.exe" -ExpectedSha256 '8baee043a2ae3dace147b2a43a8223ff4da6b12b8d9c03a35b751afdb7f204b9'
+```
 <!-- latest-release:end -->
 
 Browse all files on the [Releases page](https://github.com/datalakehouse/dlh-agent-sql-data-loader-installer/releases)

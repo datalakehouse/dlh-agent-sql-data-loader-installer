@@ -1,0 +1,2 @@
+8baee043a2ae3dace147b2a43a8223ff4da6b12b8d9c03a35b751afdb7f204b9  dlh-agent-for-sql-server-installer-v0.20261130.1556.exe
+1afdb174ac5f53389990a6d9c22240af4101189773f6147a932796f155cabe58  Install-DlhAgentSqlServer.ps1
