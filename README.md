@@ -17,12 +17,12 @@ and writes Delta Lake, Apache Iceberg, Parquet or CSV to your own Amazon S3 or
 Azure storage. Connections are outbound-only TLS with no inbound ports, and
 rows go from your database to your bucket, never through DLH.io.
 
-- [Product page](https://datalakehouse.io/tools/sql-server-agent)
-- [Documentation](https://datalakehouse.io/docs/connectors/agents/sql-server-agent)
-- [Getting started](https://datalakehouse.io/docs/connectors/agents/sql-server-agent/getting-started)
-- [CLI reference](https://datalakehouse.io/docs/connectors/agents/sql-server-agent/cli-reference)
-- [Security](https://datalakehouse.io/docs/connectors/agents/sql-server-agent/security)
-- [Changelog](https://datalakehouse.io/docs/connectors/agents/sql-server-agent/changelog)
+- [Product page](https://datalakehouse.io/tools/sql-data-loader-agent)
+- [Documentation](https://datalakehouse.io/docs/connectors/agents/sql-data-loader-agent)
+- [Getting started](https://datalakehouse.io/docs/connectors/agents/sql-data-loader-agent/getting-started)
+- [CLI reference](https://datalakehouse.io/docs/connectors/agents/sql-data-loader-agent/cli-reference)
+- [Security](https://datalakehouse.io/docs/connectors/agents/sql-data-loader-agent/security)
+- [Changelog](https://datalakehouse.io/docs/connectors/agents/sql-data-loader-agent/changelog)
 
 ## Editions
 
@@ -30,7 +30,7 @@ The free community edition needs no API key. It extracts up to 10,000 rows per
 table or view and keeps output in the local output folder. Add a valid DLH.io
 API key in the configuration to enable unlimited extraction and cloud upload.
 
-[Request a Demo](https://datalakehouse.io/tools/sql-server-agent)
+[Request a Demo](https://datalakehouse.io/tools/sql-data-loader-agent)
 
 ## Download
 
@@ -64,10 +64,10 @@ Run this from an elevated PowerShell prompt on the Windows server that will run
 the agent:
 
 ```powershell
-$tag = 'v<version>'
+$tag = 'v20261130.1556'
 $base = "https://github.com/datalakehouse/dlh-agent-sql-data-loader-installer/releases/download/$tag"
 Invoke-WebRequest "$base/Install-DlhAgentSqlServer.ps1" -OutFile .\Install-DlhAgentSqlServer.ps1
-.\Install-DlhAgentSqlServer.ps1 -InstallerUrl "$base/dlh-agent-for-sql-server-installer-v0.$($tag.TrimStart('v')).exe" -ExpectedSha256 '<installer SHA256>'
+.\Install-DlhAgentSqlServer.ps1 -InstallerUrl "$base/dlh-agent-for-sql-server-installer-v0.$($tag.TrimStart('v')).exe" -ExpectedSha256 '8baee043a2ae3dace147b2a43a8223ff4da6b12b8d9c03a35b751afdb7f204b9'
 ```
 
 The bootstrap checks the installer SHA256 and verifies its
@@ -84,7 +84,7 @@ Download the installer EXE from the
 Compare its hash with the published SHA256 value, and check its signature:
 
 ```powershell
-$installer = '.\dlh-agent-for-sql-server-installer-v0.<version>.exe'
+$installer = '.\dlh-agent-for-sql-server-installer-v0.20261130.1556.exe'
 Get-FileHash $installer -Algorithm SHA256
 Get-AuthenticodeSignature $installer | Format-List Status, StatusMessage, SignerCertificate
 ```
@@ -96,7 +96,7 @@ signature. To run the bootstrap with an EXE you already downloaded, use its
 `-InstallerPath` option:
 
 ```powershell
-.\Install-DlhAgentSqlServer.ps1 -InstallerPath '.\dlh-agent-for-sql-server-installer-v0.<version>.exe' -ExpectedSha256 '<installer SHA256>'
+.\Install-DlhAgentSqlServer.ps1 -InstallerPath '.\dlh-agent-for-sql-server-installer-v0.20261130.1556.exe' -ExpectedSha256 '8baee043a2ae3dace147b2a43a8223ff4da6b12b8d9c03a35b751afdb7f204b9'
 ```
 
 ## Why the SmartScreen prompt appears
